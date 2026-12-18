@@ -1,0 +1,6 @@
+@TCSA.WebApi.FlightData_HostAddress = http://localhost:5272
+
+GET {{TCSA.WebApi.FlightData_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
