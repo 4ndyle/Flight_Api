@@ -40,10 +40,10 @@ public class FlightService : IFlightService
         return savedFlight.Entity;
     }
 
-    public Flight UpdateFlight(int flightId, Flight flightInfo)
+    public Flight UpdateFlight(int id, Flight flightInfo)
     {
         // find the flight to update
-        Flight flightToUpdate = _flightsDbContext.Flights.Find(flightId);
+        Flight flightToUpdate = _flightsDbContext.Flights.Find(id);
 
         if (flightToUpdate is null)
         {
@@ -57,10 +57,10 @@ public class FlightService : IFlightService
         return flightToUpdate;
     }
 
-    public string? DeleteFlight(int flightId)
+    public string? DeleteFlight(int id)
     {
         // find the flight to delete
-        Flight flightToDelete = _flightsDbContext.Flights.Find(flightId);
+        Flight flightToDelete = _flightsDbContext.Flights.Find(id);
 
         if (flightToDelete is null)
         {
@@ -69,7 +69,8 @@ public class FlightService : IFlightService
 
         // delete the flight 
         var deletedFlight = _flightsDbContext.Flights.Remove(flightToDelete);
+        _flightsDbContext.SaveChanges();
 
-        return $"Flight {deletedFlight.Entity.FlightNumber} deleted successfully"; 
+        return $"Flight {id} deleted successfully"; 
     }
 }
